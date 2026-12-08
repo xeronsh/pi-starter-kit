@@ -4,7 +4,7 @@ Lean, cache-first configuration for [Pi Coding Agent](https://github.com/earendi
 
 ## Architecture
 
-- **Append-Only Cache & Neon Keep-Warm**: `codemode: "only"` + `cacheWarming: "idle"` + `google-ai-plan` `gemini-4-neon` 45s cache warming override keeps prompt prefixes hot.
+- **Append-Only Cache & Neon Keep-Warm**: 稳定前缀（固定工具集 + `cacheWarming: "idle"` + `google-ai-plan` `gemini-4-neon` 45s cache warming override）让 prompt 缓存持续命中；工具声明本身就在这段已缓存前缀里，所以 `codemode` 保持默认 `on`，不隐藏工具换取那点前缀体积。
 - **Native Capabilities**: [`pi-native-kit`](https://github.com/xeronsh/pi-native-kit) bundles 5 independent KISS extensions reusing your Pi OAuth logins (`google-ai-plan` & `openai-codex`) with zero third-party API keys.
 - **Shared Rules & Skills**: `AGENTS.md` tracks [`xeronsh/agents-skills`](https://github.com/xeronsh/agents-skills) and skills live there too. `install.sh` fetches it at install time and falls back to the bundled copy.
 - **Zero-MCP Browser Automation**: Replaces `chrome-devtools-mcp` with [`agent-browser`](https://github.com/vercel-labs/agent-browser) CLI + skill (`0` background MCP processes).
